@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iniciar sesión · Panel LC (maqueta)</title>
+<link rel="icon" href="assets/logo-lc-escudo.png">
+<link rel="stylesheet" href="assets/maqueta.css">
+</head>
+<body>
+<div class="login">
+  <aside class="login-art" aria-hidden="true">
+    <div class="photo"></div>
+    <div class="photo photo--blur"></div>
+    <svg width="0" height="0" style="position:absolute"><filter id="mblur"><feGaussianBlur stdDeviation="26 0"/></filter></svg>
+    <div class="grain"></div>
+    <div class="inner">
+      <div class="brand"><img src="assets/logo-lc-escudo.png" alt="">LC Traslados Especiales</div>
+      <div>
+        <span class="eyebrow"><span class="dash"></span>Panel del equipo</span>
+        <h2 class="display">Grillas, asistencia e informes, <em>en un solo lugar.</em></h2>
+        <div class="roles"><span>Admin</span><span>Administración</span><span>Chofer</span><span>Celadora</span></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="login-form">
+    <form class="col" data-login novalidate>
+      <div>
+        <span class="eyebrow"><i>01</i><span class="dash"></span>Acceso interno</span>
+        <h1 class="display">Iniciar sesión</h1>
+        <p class="lead">Ingresá con el usuario y la contraseña asignados.</p>
+      </div>
+
+      <div class="fields">
+        <div class="field">
+          <label class="label" for="username">Usuario</label>
+          <input class="input" id="username" autocomplete="username" value="lucia">
+        </div>
+        <div class="field">
+          <label class="label" for="password">Contraseña</label>
+          <div class="input-wrap">
+            <input class="input" id="password" type="password" autocomplete="current-password" placeholder="Tu contraseña" data-pw>
+            <button type="button" data-pw-toggle>Mostrar</button>
+          </div>
+        </div>
+      </div>
+
+      <p class="error" role="alert"></p>
+
+      <button class="btn btn--primary btn--lg btn--full" type="submit">Ingresar</button>
+
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <a class="back" href="index.html">← Volver al inicio</a>
+        <span class="login-foot">© LC Traslados Especiales</span>
+      </div>
+    </form>
+  </main>
+</div>
+<script src="assets/maqueta.js"></script>
+</body>
+</html>

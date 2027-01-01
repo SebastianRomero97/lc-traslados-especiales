@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Chofer · LC (maqueta)</title>
+<link rel="icon" href="assets/logo-lc-escudo.png">
+<link rel="stylesheet" href="assets/maqueta.css">
+</head>
+<body>
+<div class="phone">
+  <header class="m-top">
+    <div class="brand"><img src="assets/logo-lc-escudo.png" alt="LC"><b>LC</b><span>· Chofer</span></div>
+    <a class="icon-btn" href="login.html" aria-label="Cerrar sesión">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4H4v12h4M12 6l4 4-4 4M16 10H8"/></svg>
+    </a>
+  </header>
+
+  <section class="m-hero">
+    <span class="eyebrow"><i>01</i><span class="dash"></span>Panel · Chofer</span>
+    <h1 class="display">Bienvenido, <em>Diego</em></h1>
+    <p>Iniciá/finalizá el manejo, abrí direcciones en Maps o Waze, registrá asistencia si el recorrido va sin celadora, y completá el informe.</p>
+  </section>
+
+  <article class="notice" aria-label="Aviso activo">
+    <span class="label">Aviso</span>
+    <h3>Reunión de equipo</h3>
+    <p>El viernes a las 18 h en la base.</p>
+    <time>Visible hasta el 09/01</time>
+  </article>
+
+  <nav class="m-tabs" data-tabs="chofer" role="tablist">
+    <button class="is-active" data-tab="principal" role="tab">Principal<small>(2)</small></button>
+    <button data-tab="historial" role="tab">Historial<small>(14)</small></button>
+    <button data-tab="vehiculo" role="tab">Vehículo asignado</button>
+  </nav>
+
+  <!-- Principal -->
+  <div class="view is-active" data-view-of="chofer" data-view="principal">
+    <section class="m-card">
+      <h2>Navegación</h2>
+      <p>Elegí qué apps querés ver en el itinerario de la grilla. Tiene que quedar al menos una marcada.</p>
+      <div class="toggles">
+        <div class="toggle">Google Maps <button class="switch-ui" role="switch" aria-checked="true" aria-label="Google Maps"></button></div>
+        <div class="toggle">Waze <button class="switch-ui" role="switch" aria-checked="true" aria-label="Waze"></button></div>
+      </div>
+    </section>
+
+    <div class="m-label"><h2>Grillas nuevas</h2><span class="small muted">Pendientes o en curso</span></div>
+    <div class="grillas">
+      <button class="grilla-pill is-active"><strong>Lunes 5/1</strong><span>Mañana · Ingresos · Trafic 1</span></button>
+      <button class="grilla-pill"><strong>Lunes 5/1</strong><span>Tarde · Salidas · Trafic 1</span></button>
+    </div>
+
+    <article class="trip">
+      <div class="trip-photo"></div>
+      <div class="trip-body">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="label">Itinerario · Ingresos</span>
+          <span class="chip" data-trip-chip>Lista para empezar</span>
+        </div>
+        <h2>Mañana — Trafic 1, lunes 5/1</h2>
+        <div class="trip-meta">
+          <div><span>Zona</span>Zona Oeste</div>
+          <div><span>Tipo</span>Combi</div>
+          <div><span>Chofer</span>Diego</div>
+          <div><span>Celadora</span>Lucía</div>
+          <div class="wide"><span>Punto de encuentro</span>Base LC — dirección de ejemplo</div>
+          <div class="wide"><span>Base LC</span>Salida de base · Retorno a base</div>
+        </div>
+        <div class="trip-clock">
+          <div><strong>Recorrido (viaje)</strong><p>El chofer inicia y finaliza el recorrido.</p></div>
+        </div>
+      </div>
+    </article>
+
+    <div class="m-label"><h2>Itinerario</h2><span class="small muted">7 paradas</span></div>
+    <ol class="stops">
+      <li class="stop is-base is-next">
+        <time>06:45</time><span class="node"></span>
+        <div class="stop-body"><div class="act">Salida de base</div><div class="addr">Base LC — dirección de ejemplo</div>
+          <div class="stop-nav"><a class="btn btn--soft btn--sm" href="#">Google Maps</a><a class="btn btn--soft btn--sm" href="#">Waze</a></div></div>
+      </li>
+      <li class="stop">
+        <time>07:05</time><span class="node"></span>
+        <div class="stop-body"><div class="act">Sube</div><div class="who">Mateo R.</div><div class="addr">Calle de ejemplo 1200, Ramos Mejía</div>
+          <div class="stop-nav"><a class="btn btn--soft btn--sm" href="#">Google Maps</a><a class="btn btn--soft btn--sm" href="#">Waze</a></div></div>
+      </li>
+      <li class="stop">
+        <time>07:20</time><span class="node"></span>
+        <div class="stop-body"><div class="act">Sube</div><div class="who">Sofía L.</div><div class="addr">Calle de ejemplo 450, Haedo</div>
+          <div class="stop-nav"><a class="btn btn--soft btn--sm" href="#">Google Maps</a><a class="btn btn--soft btn--sm" href="#">Waze</a></div></div>
+      </li>
+      <li class="stop">
+        <time>07:40</time><span class="node"></span>
+        <div class="stop-body"><div class="act">Sube</div><div class="who">Benjamín G.</div><div class="addr">Calle de ejemplo 88, Morón</div>
+          <div class="stop-nav"><a class="btn btn--soft btn--sm" href="#">Google Maps</a><a class="btn btn--soft btn--sm" href="#">Waze</a></div></div>
+      </li>
+      <li class="stop">
+        <time>08:10</time><span class="node"></span>
+        <div class="stop-body"><div class="act">Baja</div><div class="who">Mateo R. · Sofía L.</div><div class="addr">Centro de terapia integral</div>
+          <div class="stop-nav"><a class="btn btn--soft btn--sm" href="#">Google Maps</a><a class="btn btn--soft btn--sm" href="#">Waze</a></div></div>
+      </li>
+      <li class="stop">
+        <time>08:30</time><span class="node"></span>
+        <div class="stop-body"><div class="act">Baja</div><div class="who">Benjamín G.</div><div class="addr">Centro de estimulación temprana</div>
+          <div class="stop-nav"><a class="btn btn--soft btn--sm" href="#">Google Maps</a><a class="btn btn--soft btn--sm" href="#">Waze</a></div></div>
+      </li>
+      <li class="stop is-base">
+        <time>09:00</time><span class="node"></span>
+        <div class="stop-body"><div class="act">Retorno a base</div><div class="addr">Base LC — dirección de ejemplo</div></div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Historial -->
+  <div class="view" data-view-of="chofer" data-view="historial">
+    <div class="m-label"><h2>Grillas completadas</h2><span class="small muted">Solo lectura</span></div>
+    <p class="m-section small muted" style="margin:-4px 0 14px">Solo lectura: jornadas ya cerradas con informe.</p>
+    <section class="m-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Viernes 2/1</h2><span class="chip chip--finalizada">Finalizada</span></div><p>Tarde · Salidas · Trafic 1 · 1 h 40 min</p></section>
+    <section class="m-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Viernes 2/1</h2><span class="chip chip--finalizada">Finalizada</span></div><p>Mañana · Ingresos · Trafic 1 · 1 h 55 min</p></section>
+    <section class="m-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Jueves 1/1</h2><span class="chip chip--finalizada">Finalizada</span></div><p>Tarde · Salidas · Trafic 1 · 1 h 38 min</p></section>
+  </div>
+
+  <!-- Vehículo asignado -->
+  <div class="view" data-view-of="chofer" data-view="vehiculo">
+    <article class="vehicle">
+      <div class="vehicle-photo"></div>
+      <div class="vehicle-body">
+        <span class="label">Vehículo asignado</span>
+        <h2>Trafic 1</h2>
+        <dl>
+          <div><dt>Tipo</dt><dd>Combi</dd></div>
+          <div><dt>Capacidad</dt><dd>12</dd></div>
+          <div><dt>Año</dt><dd>2019</dd></div>
+          <div><dt>Patente</dt><dd>AB 123 CD</dd></div>
+          <div><dt>Service pendiente</dt><dd>No</dd></div>
+          <div><dt>VTV</dt><dd>Vigente</dd></div>
+          <div><dt>Estado</dt><dd><span class="chip chip--lista">Activo</span></dd></div>
+        </dl>
+      </div>
+    </article>
+    <section class="m-card">
+      <h2>Notificar novedad</h2>
+      <div class="field" style="margin-top:14px">
+        <textarea class="input" placeholder="Ej: Ruido en la rueda delantera derecha al frenar"></textarea>
+      </div>
+      <button class="btn btn--ghost btn--full" style="margin-top:16px">Enviar novedad</button>
+    </section>
+    <section class="m-card">
+      <h2>Historial de novedades</h2>
+      <p>Todavía no hay novedades sobre este vehículo.</p>
+    </section>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="meta"><b>Recorrido</b><span data-trip-status>Aún no iniciado</span></div>
+    <button class="btn btn--primary" data-start>Iniciar recorrido</button>
+  </div>
+</div>
+<script src="assets/maqueta.js"></script>
+</body>
+</html>

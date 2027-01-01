@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Administración · LC (maqueta)</title>
+<link rel="icon" href="assets/logo-lc-escudo.png">
+<link rel="stylesheet" href="assets/maqueta.css">
+</head>
+<body>
+<div class="desk">
+  <header class="topbar">
+    <div class="brand"><img src="assets/logo-lc-escudo.png" alt="">LC Traslados Especiales</div>
+    <nav class="switch" aria-label="Cambiar de panel">
+      <a href="admin.html">Admin</a>
+      <a href="administracion.html" class="is-active" aria-current="page">Administración</a>
+    </nav>
+    <div class="user">
+      <span class="avatar">C</span>
+      <div class="who">Carla<span>Admin · Administración</span></div>
+      <a class="logout" href="login.html">Salir</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="side" data-tabs="adm" aria-label="Secciones administración">
+      <span class="label">Administración</span>
+      <button class="is-active" data-tab="zona"><i>01</i>Zona y asignaciones</button>
+      <button data-tab="grillas"><i>02</i>Grillas<span class="count">12</span></button>
+      <button data-tab="presencia"><i>03</i>Presencia</button>
+      <button data-tab="historial"><i>04</i>Historial</button>
+      <button data-tab="informe"><i>05</i>Informe</button>
+      <button data-tab="respaldo"><i>06</i>Respaldo</button>
+      <button data-tab="novedades"><i>07</i>Novedades</button>
+      <div class="side-foot">Las zonas y destinos los gestiona Admin.</div>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow"><i>01</i><span class="dash"></span>Panel · Administración</span>
+          <h1 class="display">Bienvenida, <em>Carla</em></h1>
+          <p>Asigná recursos a cada zona y armá grillas (hojas de ruta) para el equipo. Las zonas y destinos los gestiona Admin.</p>
+        </div>
+      </div>
+
+      <!-- Zona y asignaciones -->
+      <section class="view is-active" data-view-of="adm" data-view="zona">
+        <div class="zone-grid">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>En esta zona</h2><p>Arrastrá recursos desde la columna de la derecha.</p></div>
+              <div class="zone-pick"><button class="is-active">Zona Oeste</button><button>Zona Sur</button><button>Zona Norte</button></div>
+            </div>
+            <div class="buckets">
+              <div class="bucket"><h3>Celadoras <span>2</span></h3><div class="tokens">
+                <span class="token token--cel"><span class="dot">L</span>Lucía</span>
+                <span class="token token--cel"><span class="dot">M</span>Micaela</span></div></div>
+              <div class="bucket"><h3>Choferes / Prestadores <span>2</span></h3><div class="tokens">
+                <span class="token token--cho"><span class="dot">D</span>Diego</span>
+                <span class="token token--cho"><span class="dot">P</span>Pablo · prestador</span></div></div>
+              <div class="bucket"><h3>Vehículos <span>1</span></h3><div class="tokens">
+                <span class="token token--veh"><span class="dot">T</span>Trafic 1 · 12 lugares</span></div></div>
+              <div class="bucket"><h3>Destinos <span>2</span></h3><div class="tokens">
+                <span class="token token--des"><span class="dot">C</span>Centro de terapia integral</span>
+                <span class="token token--des"><span class="dot">C</span>Centro de estimulación temprana</span></div></div>
+              <div class="bucket bucket--wide"><h3>Pasajeros <span>5</span></h3><div class="tokens">
+                <span class="token token--pas"><span class="dot">M</span>Mateo R.</span>
+                <span class="token token--pas"><span class="dot">S</span>Sofía L.</span>
+                <span class="token token--pas"><span class="dot">B</span>Benjamín G.</span>
+                <span class="token token--pas"><span class="dot">V</span>Valentina P.</span>
+                <span class="token token--pas"><span class="dot">T</span>Tomás A.</span></div></div>
+            </div>
+          </div>
+
+          <aside class="card pool">
+            <div class="card-head" style="margin-bottom:12px"><div><h2>Recursos</h2><p>Sin asignar a esta zona.</p></div></div>
+            <input class="input" placeholder="Buscar por nombre…">
+            <div class="pool-group"><span class="label">Celadoras</span><div class="tokens"><span class="token token--cel"><span class="dot">A</span>Agustina</span></div></div>
+            <div class="pool-group"><span class="label">Choferes / Prestadores</span><div class="tokens"><span class="token token--cho"><span class="dot">R</span>Rodrigo</span></div></div>
+            <div class="pool-group"><span class="label">Vehículos</span><div class="tokens"><span class="token token--veh"><span class="dot">S</span>Sprinter 2</span><span class="token token--veh"><span class="dot">A</span>Auto 3</span></div></div>
+            <div class="pool-group"><span class="label">Pasajeros</span><div class="tokens"><span class="token token--pas"><span class="dot">E</span>Emma F.</span><span class="token token--pas"><span class="dot">J</span>Joaquín M.</span></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Grillas -->
+      <section class="view" data-view-of="adm" data-view="grillas">
+        <div class="toolbar">
+          <div class="field" style="max-width:220px"><label class="label">Zona</label><select class="input select"><option>Todas</option><option>Zona Oeste</option><option>Zona Sur</option></select></div>
+          <div class="switch" style="margin:0"><a href="#" class="is-active">Hoy</a><a href="#">Semana</a><a href="#">Mes</a></div>
+          <div style="margin-left:auto"><button class="btn btn--primary">Crear Grilla</button></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>Lunes 5 de enero</h2><p>4 grillas · 1 pendiente de revisión</p></div></div>
+          <table class="table">
+            <thead><tr><th>Nombre</th><th>Zona</th><th>Estado</th><th>Itinerario</th><th>Transporte</th><th>Responsables</th><th style="text-align:right">Acciones</th></tr></thead>
+            <tbody>
+              <tr><td class="strong nowrap">Mañana</td><td class="nowrap">Zona Oeste</td><td><span class="chip chip--lista">Lista para empezar</span></td><td>Ingresos</td><td>Trafic 1</td><td>Diego · Lucía</td><td class="nowrap" style="text-align:right"><button class="btn btn--soft btn--sm">Ver</button></td></tr>
+              <tr><td class="strong nowrap">Tarde</td><td class="nowrap">Zona Oeste</td><td><span class="chip chip--revision">En revisión</span></td><td>Salidas</td><td>Trafic 1</td><td>Diego · Lucía</td><td class="nowrap" style="text-align:right"><button class="btn btn--soft btn--sm">Ver</button> <button class="btn btn--primary btn--sm">Aprobar</button></td></tr>
+              <tr><td class="strong nowrap">Mañana</td><td class="nowrap">Zona Sur</td><td><span class="chip chip--observada">Observada</span></td><td>Adaptación — Ingreso</td><td>Sprinter 2</td><td>Rodrigo · sin celadora</td><td class="nowrap" style="text-align:right"><button class="btn btn--soft btn--sm">Editar</button> <button class="btn btn--ghost btn--sm">Enviar a revisión</button></td></tr>
+              <tr><td class="strong nowrap">Sin nombre</td><td class="nowrap">Zona Norte</td><td><span class="chip chip--borrador">Borrador</span></td><td>Salidas</td><td>Auto 3</td><td>Pablo · Micaela</td><td class="nowrap" style="text-align:right"><button class="btn btn--soft btn--sm">Editar</button> <button class="btn btn--ghost btn--sm">Enviar a revisión</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-head"><div><h2>Viernes 2 de enero</h2><p>3 grillas</p></div></div>
+          <table class="table">
+            <thead><tr><th>Nombre</th><th>Zona</th><th>Estado</th><th>Itinerario</th><th>Transporte</th><th>Responsables</th><th style="text-align:right">Acciones</th></tr></thead>
+            <tbody>
+              <tr><td class="strong nowrap">Mañana</td><td class="nowrap">Zona Oeste</td><td><span class="chip chip--finalizada">Finalizada</span></td><td>Ingresos</td><td>Trafic 1</td><td>Diego · Lucía</td><td class="nowrap" style="text-align:right"><button class="btn btn--soft btn--sm">Ver</button></td></tr>
+              <tr><td class="strong nowrap">Tarde</td><td class="nowrap">Zona Oeste</td><td><span class="chip chip--iniciada">Iniciada</span></td><td>Salidas</td><td>Trafic 1</td><td>Diego · Lucía</td><td class="nowrap" style="text-align:right"><button class="btn btn--soft btn--sm">Ver</button></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Presencia -->
+      <section class="view" data-view-of="adm" data-view="presencia">
+        <div class="card">
+          <div class="card-head"><div><h2>Presencia del día</h2><p>Quién está en grilla hoy, por zona.</p></div></div>
+          <table class="table">
+            <thead><tr><th>Persona</th><th>Rol</th><th>Zona</th><th>Estado</th></tr></thead>
+            <tbody>
+              <tr><td class="strong nowrap">Lucía</td><td>Celadora</td><td class="nowrap">Zona Oeste</td><td><span class="chip chip--lista">En grilla</span></td></tr>
+              <tr><td class="strong nowrap">Diego</td><td>Chofer</td><td class="nowrap">Zona Oeste</td><td><span class="chip chip--lista">En grilla</span></td></tr>
+              <tr><td class="strong nowrap">Agustina</td><td>Celadora</td><td>Sin zona</td><td><span class="chip chip--borrador">Sin grilla</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="view" data-view-of="adm" data-view="historial"><div class="placeholder-view"><strong>Historial</strong>Misma tabla que Grillas, con jornadas cerradas. Se diseña igual.</div></section>
+      <section class="view" data-view-of="adm" data-view="informe"><div class="placeholder-view"><strong>Informe</strong>Pantalla no incluida en esta maqueta.</div></section>
+      <section class="view" data-view-of="adm" data-view="respaldo"><div class="placeholder-view"><strong>Respaldo</strong>Pantalla no incluida en esta maqueta.</div></section>
+      <section class="view" data-view-of="adm" data-view="novedades"><div class="placeholder-view"><strong>Novedades</strong>Pantalla no incluida en esta maqueta.</div></section>
+    </main>
+  </div>
+</div>
+<script src="assets/maqueta.js"></script>
+</body>
+</html>

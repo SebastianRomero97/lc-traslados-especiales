@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Admin · LC (maqueta)</title>
+<link rel="icon" href="assets/logo-lc-escudo.png">
+<link rel="stylesheet" href="assets/maqueta.css">
+</head>
+<body>
+<div class="desk">
+  <header class="topbar">
+    <div class="brand"><img src="assets/logo-lc-escudo.png" alt="">LC Traslados Especiales</div>
+    <nav class="switch" aria-label="Cambiar de panel">
+      <a href="admin.html" class="is-active" aria-current="page">Admin</a>
+      <a href="administracion.html">Administración</a>
+    </nav>
+    <div class="user">
+      <span class="avatar">C</span>
+      <div class="who">Carla<span>Admin · Administración</span></div>
+      <a class="logout" href="login.html">Salir</a>
+    </div>
+  </header>
+
+  <div class="shell">
+    <nav class="side" data-tabs="admin" aria-label="Secciones del panel admin">
+      <span class="label">Admin</span>
+      <button class="is-active" data-tab="pasajeros"><i>01</i>Pasajeros<span class="count">48</span></button>
+      <button data-tab="usuarios"><i>02</i>Usuarios<span class="count">15</span></button>
+      <button data-tab="x"><i>03</i>Choferes</button>
+      <button data-tab="x"><i>04</i>Transportes</button>
+      <button data-tab="x"><i>05</i>Zonas</button>
+      <button data-tab="x"><i>06</i>Grillas</button>
+      <button data-tab="x"><i>07</i>Historial</button>
+      <button data-tab="x"><i>08</i>Respaldo</button>
+      <button data-tab="x"><i>09</i>Informe</button>
+      <button data-tab="x"><i>10</i>Novedades</button>
+      <button data-tab="x"><i>11</i>Publicaciones</button>
+    </nav>
+
+    <main class="main">
+      <div class="page-head">
+        <div>
+          <span class="eyebrow"><i>01</i><span class="dash"></span>Panel · Admin</span>
+          <h1 class="display">Bienvenida, <em>Carla</em></h1>
+          <p>Gestioná usuarios, catálogos, informe de métricas, publicaciones y novedades de vehículos.</p>
+        </div>
+      </div>
+
+      <!-- Pasajeros -->
+      <section class="view is-active" data-view-of="admin" data-view="pasajeros">
+        <div class="toolbar">
+          <div class="field"><label class="label">Buscar por nombre</label><input class="input" placeholder="Ej. Mateo"></div>
+          <div class="field"><label class="label">Buscar por dirección</label><input class="input" placeholder="Ej. Rivadavia"></div>
+          <div class="field" style="max-width:220px"><label class="label">Zona / localidad</label><select class="input select"><option>Todas</option><option>Zona Oeste</option><option>Zona Sur</option></select></div>
+          <button class="btn btn--primary">Crear pasajero</button>
+        </div>
+
+        <div class="split">
+          <div class="card">
+            <div class="card-head"><div><h2>Pasajeros</h2><p>Tocá una fila para ver la ficha.</p></div></div>
+            <table class="table">
+              <thead><tr><th>Nombre</th><th>Dirección</th><th>Zona</th><th>Destino</th></tr></thead>
+              <tbody>
+                <tr class="rowlink is-active" data-name="Mateo R."><td class="strong nowrap">Mateo R.</td><td>Calle de ejemplo 1200, Ramos Mejía</td><td class="nowrap">Zona Oeste</td><td>Centro de terapia integral</td></tr>
+                <tr class="rowlink" data-name="Sofía L."><td class="strong nowrap">Sofía L.</td><td>Calle de ejemplo 450, Haedo</td><td class="nowrap">Zona Oeste</td><td>Centro de terapia integral</td></tr>
+                <tr class="rowlink" data-name="Benjamín G."><td class="strong nowrap">Benjamín G.</td><td>Calle de ejemplo 88, Morón</td><td class="nowrap">Zona Oeste</td><td>Centro de estimulación temprana</td></tr>
+                <tr class="rowlink" data-name="Valentina P."><td class="strong nowrap">Valentina P.</td><td>Calle de ejemplo 2300, Lanús</td><td class="nowrap">Zona Sur</td><td>Instituto de desarrollo infantil</td></tr>
+                <tr class="rowlink" data-name="Tomás A."><td class="strong nowrap">Tomás A.</td><td>Calle de ejemplo 71, Banfield</td><td class="nowrap">Zona Sur</td><td>Centro de rehabilitación</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <aside class="card ficha">
+            <div class="ficha-head">
+              <span class="avatar" data-ficha-initial>M</span>
+              <div><span class="label">Ficha del pasajero</span><h2 data-ficha-name>Mateo R.</h2></div>
+            </div>
+            <h3 style="margin-top:0">Datos del pasajero</h3>
+            <dl>
+              <dt>DNI</dt><dd class="muted">Opcional</dd>
+              <dt>Dirección</dt><dd>Calle de ejemplo 1200, Ramos Mejía</dd>
+              <dt>Cumpleaños</dt><dd>14 de marzo</dd>
+              <dt>Edad</dt><dd>7 años</dd>
+            </dl>
+            <h3>Zona y destinos</h3>
+            <div class="tokens"><span class="token token--des"><span class="dot">C</span>Centro de terapia integral</span><span class="token" style="padding-left:12px">Zona Oeste</span></div>
+            <h3>Historial de asistencias <span style="text-transform:none;letter-spacing:0;font-weight:400">· últimos 20 viajes</span></h3>
+            <div class="mini-att"><span></span><span></span><span></span><span class="x"></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="x"></span><span></span><span></span><span></span><span></span><span></span><span class="n"></span><span class="n"></span></div>
+            <p class="small muted" style="margin-top:8px">Verde: asistió · Terracota: canceló</p>
+            <h3>Contactos</h3>
+            <div class="contact"><div>Mamá<span>11 0000-0000</span></div><button class="btn btn--soft btn--sm">Editar</button></div>
+            <div class="contact"><div>Papá<span>11 0000-0001</span></div><button class="btn btn--soft btn--sm">Editar</button></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Usuarios -->
+      <section class="view" data-view-of="admin" data-view="usuarios">
+        <div class="split" style="grid-template-columns:1fr 380px">
+          <div class="card">
+            <div class="card-head"><div><h2>Usuarios</h2><p>Roles y estado del equipo.</p></div></div>
+            <table class="table">
+              <thead><tr><th>Usuario</th><th>Roles</th><th>Estado</th><th style="text-align:right">Acciones</th></tr></thead>
+              <tbody>
+                <tr><td class="strong nowrap">carla</td><td><span class="chip chip--plain chip--revision">Admin</span> <span class="chip chip--plain chip--revision">Administración</span></td><td><span class="chip chip--lista">Activo</span></td><td style="text-align:right"><button class="btn btn--soft btn--sm">Editar</button></td></tr>
+                <tr><td class="strong nowrap">diego</td><td><span class="chip chip--plain chip--iniciada">Chofer</span></td><td><span class="chip chip--lista">Activo</span></td><td style="text-align:right"><button class="btn btn--soft btn--sm">Editar</button></td></tr>
+                <tr><td class="strong nowrap">pablo</td><td><span class="chip chip--plain chip--iniciada">Chofer</span> <span class="chip chip--plain chip--borrador">Prestador</span></td><td><span class="chip chip--lista">Activo</span></td><td style="text-align:right"><button class="btn btn--soft btn--sm">Editar</button></td></tr>
+                <tr><td class="strong nowrap">lucia</td><td><span class="chip chip--plain chip--observada">Celadora</span></td><td><span class="chip chip--lista">Activo</span></td><td style="text-align:right"><button class="btn btn--soft btn--sm">Editar</button></td></tr>
+                <tr><td class="strong nowrap">agustina</td><td><span class="chip chip--plain chip--observada">Celadora</span></td><td><span class="chip chip--borrador">No disponible</span></td><td style="text-align:right"><button class="btn btn--soft btn--sm">Editar</button></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <aside class="card ficha">
+            <div class="card-head"><div><h2>Crear usuario</h2></div></div>
+            <div style="display:grid;gap:22px">
+              <div class="field"><label class="label">Usuario</label><input class="input" placeholder="Nombre de usuario"></div>
+              <div class="field"><label class="label">Contraseña</label><input class="input" type="password" placeholder="Contraseña"></div>
+              <div class="field"><span class="label">Roles</span>
+                <div class="zone-pick" style="margin-top:6px"><button>Admin</button><button class="is-active">Administración</button><button>Chofer</button><button>Celadora</button></div></div>
+              <button class="btn btn--primary btn--full">Crear usuario</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="view" data-view-of="admin" data-view="x"><div class="placeholder-view"><strong>Pantalla no incluida en esta maqueta</strong>Usa los mismos componentes: tabla, fichas y chips de estado.</div></section>
+    </main>
+  </div>
+</div>
+<script src="assets/maqueta.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Celadora · LC (maqueta)</title>
+<link rel="icon" href="assets/logo-lc-escudo.png">
+<link rel="stylesheet" href="assets/maqueta.css">
+</head>
+<body>
+<div class="phone">
+  <header class="m-top">
+    <div class="brand"><img src="assets/logo-lc-escudo.png" alt="LC"><b>LC</b><span>· Celadora</span></div>
+    <a class="icon-btn" href="login.html" aria-label="Cerrar sesión">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4H4v12h4M12 6l4 4-4 4M16 10H8"/></svg>
+    </a>
+  </header>
+
+  <section class="m-hero">
+    <span class="eyebrow"><i>01</i><span class="dash"></span>Panel · Celadora</span>
+    <h1 class="display">Bienvenida, <em>Lucía</em></h1>
+    <p>Revisá tu grilla, pasá lista de asistencia, enviá cuando esté completa y cerrá con el informe.</p>
+  </section>
+
+  <article class="notice" aria-label="Aviso activo">
+    <span class="label">Aviso</span>
+    <h3>Reunión de equipo</h3>
+    <p>El viernes a las 18 h en la base.</p>
+    <time>Visible hasta el 09/01</time>
+  </article>
+
+  <nav class="m-tabs" data-tabs="celadora" role="tablist">
+    <button class="is-active" data-tab="principal" role="tab">Principal<small>(1)</small></button>
+    <button data-tab="informe" role="tab">Informe</button>
+    <button data-tab="historial" role="tab">Historial<small>(9)</small></button>
+  </nav>
+
+  <!-- Principal: ruta y asistencia -->
+  <div class="view is-active" data-view-of="celadora" data-view="principal">
+    <article class="trip">
+      <div class="trip-photo"></div>
+      <div class="trip-body">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <span class="label">Itinerario · Ingresos</span>
+          <span class="chip">Iniciada</span>
+        </div>
+        <h2>Mañana — Trafic 1, lunes 5/1</h2>
+        <div class="trip-meta">
+          <div><span>Zona</span>Zona Oeste</div>
+          <div><span>Chofer</span>Diego</div>
+          <div class="wide"><span>Punto de encuentro</span>Base LC — dirección de ejemplo</div>
+        </div>
+      </div>
+    </article>
+
+    <div class="m-label"><h2>Ruta</h2><span class="small muted" data-progress-text>0 de 5 marcados</span></div>
+    <p class="m-section small muted" style="margin:-4px 0 0">Marcá asistencia una vez por pasajero. En destinos: Completado u Observación. Cuando esté completa, tocá Enviar.</p>
+    <div class="m-section" style="margin-bottom:8px"><div class="progress"><span data-progress style="width:0"></span></div></div>
+
+    <ul class="att">
+      <li class="show-obs">
+        <div class="att-kind">Pasajero · sube 07:05</div>
+        <div class="att-head"><b>Mateo R.</b><span>Ramos Mejía</span></div>
+        <div class="seg"><button data-v="ok" aria-pressed="false">Asistió</button><button data-v="no" aria-pressed="true">Canceló</button></div>
+        <div class="obs field"><input class="input" placeholder="Observación (ej. no se presentó, canceló el viaje…)" value="Avisó la mamá a las 6:50"></div>
+      </li>
+      <li>
+        <div class="att-kind">Pasajero · sube 07:20</div>
+        <div class="att-head"><b>Sofía L.</b><span>Haedo</span></div>
+        <div class="seg"><button data-v="ok" aria-pressed="true">Asistió</button><button data-v="no" aria-pressed="false">Canceló</button></div>
+        <div class="obs field"><input class="input" placeholder="Observación (ej. no se presentó, canceló el viaje…)"></div>
+      </li>
+      <li>
+        <div class="att-kind">Pasajero · sube 07:40</div>
+        <div class="att-head"><b>Benjamín G.</b><span>Morón</span></div>
+        <div class="seg"><button data-v="ok" aria-pressed="false">Asistió</button><button data-v="no" aria-pressed="false">Canceló</button></div>
+        <div class="obs field"><input class="input" placeholder="Observación (ej. no se presentó, canceló el viaje…)"></div>
+      </li>
+      <li>
+        <div class="att-kind">Destino · 08:10</div>
+        <div class="att-head"><b>Centro de terapia integral</b></div>
+        <div class="seg"><button data-v="ok" aria-pressed="false">Completado</button><button data-v="no" aria-pressed="false">Con observación</button></div>
+        <div class="obs field"><input class="input" placeholder="Observación (opcional)"></div>
+      </li>
+      <li>
+        <div class="att-kind">Destino · 08:30</div>
+        <div class="att-head"><b>Centro de estimulación temprana</b></div>
+        <div class="seg"><button data-v="ok" aria-pressed="false">Completado</button><button data-v="no" aria-pressed="false">Con observación</button></div>
+        <div class="obs field"><input class="input" placeholder="Observación (opcional)"></div>
+      </li>
+    </ul>
+
+    <div class="bottom-bar">
+      <div class="meta"><b>Lista de asistencia</b>Se envía una sola vez</div>
+      <button class="btn btn--primary" data-send disabled>Enviar</button>
+    </div>
+  </div>
+
+  <!-- Informe (después de enviar la lista) -->
+  <div class="view" data-view-of="celadora" data-view="informe">
+    <section class="m-card" style="background:var(--paper)">
+      <span class="chip chip--iniciada">Lista enviada · Pendiente informe</span>
+      <h2 style="margin-top:14px">Informe de observaciones</h2>
+      <p>La lista ya no se puede editar. Al guardar el informe se cierra tu jornada (punto de no retorno). Visible para Admin y Administración.</p>
+      <div class="field" style="margin-top:16px"><textarea class="input" placeholder="Observaciones del recorrido..."></textarea></div>
+      <button class="btn btn--primary btn--full" style="margin-top:18px">Guardar informe y cerrar jornada</button>
+    </section>
+
+    <div class="done-card">
+      <div class="seal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5l4.2 4L19 7"/></svg></div>
+      <span class="label">Así se ve al cerrar</span>
+      <h2 style="margin-top:8px">Jornada Completada Exitosamente</h2>
+      <p class="small muted" style="margin-top:8px">Gracias por tu compromiso con LC</p>
+    </div>
+  </div>
+
+  <!-- Historial -->
+  <div class="view" data-view-of="celadora" data-view="historial">
+    <div class="m-label"><h2>Grillas completadas</h2><span class="small muted">Solo lectura</span></div>
+    <section class="m-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Viernes 2/1</h2><span class="chip chip--finalizada">Finalizada</span></div><p>Tarde · Salidas · Trafic 1</p></section>
+    <section class="m-card"><div style="display:flex;justify-content:space-between;align-items:center"><h2>Viernes 2/1</h2><span class="chip chip--finalizada">Finalizada</span></div><p>Mañana · Ingresos · Trafic 1</p></section>
+  </div>
+</div>
+<script src="assets/maqueta.js"></script>
+</body>
+</html>

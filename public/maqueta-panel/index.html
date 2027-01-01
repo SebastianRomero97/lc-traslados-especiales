@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maqueta del panel · LC Traslados Especiales</title>
+<link rel="icon" href="assets/logo-lc-escudo.png">
+<link rel="stylesheet" href="assets/maqueta.css">
+<style>
+  body { background: var(--cream); }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 56px 40px 96px; }
+  .intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 56px; align-items: end; padding-bottom: 48px; border-bottom: 1px solid var(--line); }
+  .intro h1 { font-size: 64px; margin-top: 18px; }
+  .intro p { color: var(--muted); font-size: 16px; margin-top: 14px; }
+  .notes { background: var(--paper); border-radius: 8px; padding: 24px 26px; font-size: 14px; display: grid; gap: 10px; }
+  .notes b { font-weight: 600; }
+  h2.sec { font-family: var(--serif); font-weight: 300; font-size: 36px; margin: 56px 0 8px; }
+  .sec-lead { color: var(--muted); margin-bottom: 28px; }
+  .phones { display: flex; gap: 32px; flex-wrap: wrap; }
+  .shot { display: grid; gap: 12px; }
+  .shot a.open { font-size: 13px; font-weight: 600; color: var(--terracotta-dark); }
+  .frame-phone { width: 390px; height: 800px; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -30px rgba(26, 23, 20, 0.35); }
+  .frame-phone iframe { width: 390px; height: 800px; border: 0; }
+  .frame-desk { width: 100%; aspect-ratio: 16 / 10; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; position: relative; box-shadow: 0 30px 60px -30px rgba(26, 23, 20, 0.35); }
+  .frame-desk iframe { width: 1440px; height: 900px; border: 0; transform-origin: 0 0; position: absolute; top: 0; left: 0; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 40px 1fr; font-size: 15px; }
+  .steps li::before { content: counter(s, decimal-leading-zero); font-family: var(--serif); font-style: italic; color: var(--terracotta); }
+  code { background: var(--paper); padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="intro">
+    <div>
+      <span class="eyebrow"><i>LC</i><span class="dash"></span>Panel del equipo · Maqueta</span>
+      <h1 class="display">Login y pantallas <em>internas</em></h1>
+      <p>Propuesta de rediseño con el sistema visual de la landing (Editorial en calma). Cada pantalla se puede abrir y tocar.</p>
+    </div>
+    <div class="notes">
+      <div><b>Funciones:</b> las mismas que tiene hoy el panel. No se agregó ninguna.</div>
+      <div><b>Datos:</b> nombres, zonas, direcciones, horarios y avisos son de ejemplo.</div>
+      <div><b>Celu primero:</b> Chofer y Celadora se diseñaron para el teléfono, que es donde trabajan.</div>
+      <div><b>Cambio de orden:</b> en Celadora, el informe queda en su propia pestaña después de enviar la lista (hoy aparece debajo de la ruta).</div>
+      <div><b>Es una maqueta:</b> no está conectada al panel real ni a la base.</div>
+    </div>
+  </section>
+
+  <h2 class="sec">Acceso</h2>
+  <p class="sec-lead">Una sola pantalla que se adapta de escritorio a celular.</p>
+  <div class="grid2">
+    <div class="shot"><div class="frame-desk" data-scale><iframe src="login.html" title="Login escritorio" loading="lazy"></iframe></div><a class="open" href="login.html">Abrir login →</a></div>
+    <div class="shot" style="justify-items:start"><div class="frame-phone"><iframe src="login.html" title="Login celular" loading="lazy"></iframe></div></div>
+  </div>
+
+  <h2 class="sec">En la calle</h2>
+  <p class="sec-lead">Chofer y Celadora, en celular.</p>
+  <div class="phones">
+    <div class="shot"><div class="frame-phone"><iframe src="chofer.html" title="Panel chofer" loading="lazy"></iframe></div><a class="open" href="chofer.html">Abrir Chofer →</a></div>
+    <div class="shot"><div class="frame-phone"><iframe src="celadora.html" title="Panel celadora" loading="lazy"></iframe></div><a class="open" href="celadora.html">Abrir Celadora →</a></div>
+  </div>
+
+  <h2 class="sec">En la oficina</h2>
+  <p class="sec-lead">Administración y Admin, en escritorio. Con los dos roles se cambia de panel arriba.</p>
+  <div class="grid2">
+    <div class="shot"><div class="frame-desk" data-scale><iframe src="administracion.html" title="Panel Administración" loading="lazy"></iframe></div><a class="open" href="administracion.html">Abrir Administración →</a></div>
+    <div class="shot"><div class="frame-desk" data-scale><iframe src="admin.html" title="Panel Admin" loading="lazy"></iframe></div><a class="open" href="admin.html">Abrir Admin →</a></div>
+  </div>
+
+  <h2 class="sec">Pasarla a Figma</h2>
+  <p class="sec-lead">Con el plugin html.to.design (tiene un uso gratis limitado por mes).</p>
+  <ol class="steps">
+    <li>En Figma, abrí el plugin <b>html.to.design</b> desde el menú de plugins.</li>
+    <li>Pegá la dirección de cada pantalla (por ejemplo la de <code>chofer.html</code>).</li>
+    <li>Elegí el ancho: <b>390</b> para Chofer, Celadora y login de celu; <b>1440</b> para login, Administración y Admin.</li>
+    <li>Importá. Cada pantalla llega como capas editables, con textos y colores.</li>
+  </ol>
+</div>
+<script>
+  const fit = () => document.querySelectorAll('[data-scale]').forEach((box) => {
+    const f = box.querySelector('iframe');
+    f.style.transform = `scale(${box.clientWidth / 1440})`;
+  });
+  addEventListener('resize', fit); fit();
+</script>
+</body>
+</html>
