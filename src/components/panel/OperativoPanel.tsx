@@ -23,6 +23,7 @@ import {
   type NivelCombustible,
 } from '@/lib/operativo.utils';
 import { Select } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type Asistencia = {
   id: string;
@@ -441,7 +442,7 @@ export function OperativoPanel({
       {seccion === 'vehiculo' && rol === 'CHOFER' ? (
         <ChoferVehiculoSection isPrestador={isPrestador} />
       ) : loading ? (
-        <p className="panel-card__desc">Cargando grillas asignadas...</p>
+        <LcPageLoader compact label="Cargando grillas asignadas…" />
       ) : (
         <>
           {seccion === 'principal' && rol === 'CHOFER' && (

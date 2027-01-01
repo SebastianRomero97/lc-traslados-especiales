@@ -3,6 +3,7 @@
 import { FormEvent, useCallback, useEffect, useState } from 'react';
 import { missingFieldsMessage, readApiError } from '@/lib/api-errors';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type Destino = {
   id: string;
@@ -181,7 +182,7 @@ export function AdminAreasManager() {
     return (
       <div className="admin-section">
         {popup.popupNode}
-        <p className="panel-card__desc">Cargando zonas...</p>
+        <LcPageLoader compact label="Cargando zonas…" />
       </div>
     );
   }

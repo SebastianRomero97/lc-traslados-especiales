@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { formatFechaGrilla, labelTipoItinerario, todayFechaInput } from '@/lib/grilla.utils';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
 import { DateInput } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type PersonaListItem = { id: string; username: string; informes: number };
 
@@ -248,7 +249,7 @@ export function InformeMetricasPanel() {
       </section>
 
       {loadingList && !listado ? (
-        <p className="panel-card__desc">Cargando...</p>
+        <LcPageLoader compact label="Cargando…" />
       ) : listado ? (
         <div className="informe-personas-grid">
           <section className="panel-card">
@@ -316,7 +317,7 @@ export function InformeMetricasPanel() {
           </p>
         </section>
       ) : loadingDetail && !detalle ? (
-        <p className="panel-card__desc">Cargando detalle...</p>
+        <LcPageLoader compact label="Cargando detalle…" />
       ) : detalle?.tipo === 'celadora' ? (
         <CeladoraDetalleView detalle={detalle} />
       ) : detalle?.tipo === 'chofer' ? (

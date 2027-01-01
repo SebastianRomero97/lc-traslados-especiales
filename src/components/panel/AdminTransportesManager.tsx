@@ -11,6 +11,7 @@ import {
   type EstadoVtv,
 } from '@/lib/transporte.utils';
 import { DateInput } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type Novedad = {
   id: string;
@@ -288,7 +289,7 @@ export function AdminTransportesManager() {
       <section className="panel-card">
         <h2>Transportes</h2>
         {loading ? (
-          <p className="panel-card__desc">Cargando...</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : items.length === 0 ? (
           <p className="panel-card__desc">Todavía no hay transportes.</p>
         ) : (

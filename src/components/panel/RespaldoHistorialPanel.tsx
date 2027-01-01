@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { formatFechaGrilla, labelTipoItinerario, todayFechaInput } from '@/lib/grilla.utils';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
 import { DateInput, Select } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type Opcion = { id: string; nombre: string; tipo?: string };
 
@@ -221,7 +222,7 @@ export function RespaldoHistorialPanel() {
       <section className="panel-card">
         <h2>Vista previa</h2>
         {loading ? (
-          <p className="panel-card__desc">Cargando...</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : (
           <>
             <p className="panel-card__desc">

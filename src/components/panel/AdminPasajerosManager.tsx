@@ -11,6 +11,7 @@ import {
   type ResumenAsistencias,
 } from '@/lib/pasajero.utils';
 import { DateInput, Select } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type Contacto = { id?: string; relacion: string; telefono: string };
 
@@ -366,7 +367,7 @@ export function AdminPasajerosManager() {
         )}
 
         {loading ? (
-          <p className="panel-card__desc">Cargando...</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : items.length === 0 ? (
           <p className="panel-card__desc">Todavía no hay pasajeros.</p>
         ) : filtered.length === 0 ? (

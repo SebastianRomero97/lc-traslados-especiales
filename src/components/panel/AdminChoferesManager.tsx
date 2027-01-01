@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { readApiError } from '@/lib/api-errors';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
 import { Select } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type TransporteOption = { id: string; nombre: string; tipo: string };
 
@@ -70,7 +71,7 @@ export function AdminChoferesManager() {
         </p>
 
         {loading ? (
-          <p className="panel-card__desc">Cargando...</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : choferes.length === 0 ? (
           <p className="panel-card__desc">
             No hay choferes todavía. Creá uno en Usuarios con entidad Chofer.

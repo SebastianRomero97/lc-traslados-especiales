@@ -6,6 +6,7 @@ import { validatePublicacionContent } from '@/lib/publicacion-content';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
 import type { Role } from '@/lib/roles';
 import { DateTimeInput, FileInput } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type Destinatario = Extract<Role, 'ADMINISTRACION' | 'CELADORA' | 'CHOFER'>;
 
@@ -301,7 +302,7 @@ export function AdminPublicacionesManager() {
       <section className="panel-card">
         <h2>Publicaciones</h2>
         {loading ? (
-          <p className="panel-card__desc">Cargando...</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : items.length === 0 ? (
           <p className="panel-card__desc">Todavía no hay publicaciones.</p>
         ) : (

@@ -9,6 +9,7 @@ import {
   labelEstadoVtv,
   type EstadoVtv,
 } from '@/lib/transporte.utils';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type Transporte = {
   id: string;
@@ -94,7 +95,7 @@ export function ChoferVehiculoSection({ isPrestador = false }: { isPrestador?: b
     return (
       <section className="panel-card">
         {popup.popupNode}
-        <p className="panel-card__desc">Cargando vehículo...</p>
+        <LcPageLoader compact label="Cargando vehículo…" />
       </section>
     );
   }

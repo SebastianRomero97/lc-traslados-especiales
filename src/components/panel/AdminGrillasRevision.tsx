@@ -10,6 +10,7 @@ import {
   type GrillaTableroInitial,
 } from '@/components/panel/GrillaTablero';
 import { formatFechaGrilla, labelTipoItinerario } from '@/lib/grilla.utils';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type AreaOption = { id: string; nombre: string };
 
@@ -183,7 +184,7 @@ export function AdminGrillasRevision() {
         </p>
 
         {loading ? (
-          <p className="panel-card__desc">Cargando...</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : revisionItems.length === 0 ? (
           <p className="panel-card__desc">No hay grillas pendientes de revisión.</p>
         ) : (
@@ -288,7 +289,7 @@ export function AdminGrillasRevision() {
         </p>
 
         {loading ? (
-          <p className="panel-card__desc">Cargando...</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : enCursoItems.length === 0 ? (
           <p className="panel-card__desc">No hay grillas iniciadas en este momento.</p>
         ) : (

@@ -10,6 +10,7 @@ import {
   type PresenciaDiaItem,
 } from '@/lib/presencia-dia.utils';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type PresenciaData = {
   fecha: string;
@@ -134,7 +135,7 @@ export function AdministracionPresenciaDiaPanel() {
 
       <section className="panel-card panel-card--nested">
         {loading && !data ? (
-          <p className="panel-card__desc">Cargando…</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : !data || data.items.length === 0 ? (
           <p className="panel-card__desc">
             Todavía no hay pasajeros para hoy. Cuando las celadoras envíen la asistencia de ingresos,

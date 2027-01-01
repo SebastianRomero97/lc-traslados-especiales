@@ -40,6 +40,7 @@ import {
   type GrillaTableroInitial,
 } from '@/components/panel/GrillaTablero';
 import { Select } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type AreaOption = { id: string; nombre: string };
 
@@ -677,7 +678,7 @@ export function AdministracionGrillasManager({
             </p>
             <div style={{ marginBottom: '0.75rem' }}>{renderAcciones(selected, true)}</div>
             {historialDetalleLoading ? (
-              <p className="panel-card__desc">Cargando asistencias…</p>
+              <LcPageLoader compact label="Cargando asistencias…" />
             ) : historialDetalle ? (
               <GrillaPrintPanel grilla={historialDetalle} />
             ) : (

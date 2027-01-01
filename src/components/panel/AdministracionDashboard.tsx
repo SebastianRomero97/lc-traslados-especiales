@@ -4,6 +4,7 @@ import { DragEvent, useCallback, useEffect, useMemo, useRef, useState } from 're
 import { readApiError } from '@/lib/api-errors';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
 import { DESTINO_COLOR_PALETTE } from '@/lib/destino-color';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 /** Fallback visual si aún no llegó el color de DB. */
 const DESTINO_PALETTE = DESTINO_COLOR_PALETTE;
@@ -328,7 +329,7 @@ export function AdministracionDashboard() {
     return (
       <>
         {popup.popupNode}
-        <p className="panel-card__desc">Cargando panel...</p>
+        <LcPageLoader compact label="Cargando panel…" />
       </>
     );
   }

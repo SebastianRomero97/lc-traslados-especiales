@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { readApiError } from '@/lib/api-errors';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type Contacto = { id: string; relacion: string; telefono: string };
 
@@ -80,7 +81,7 @@ export function PasajeroContactoModal({
         </h3>
 
         {loading ? (
-          <p className="panel-popup__message">Cargando ficha...</p>
+          <LcPageLoader compact label="Cargando ficha…" />
         ) : error ? (
           <p className="panel-popup__message">{error}</p>
         ) : data ? (

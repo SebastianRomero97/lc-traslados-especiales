@@ -14,6 +14,7 @@ import {
   type HistorialDiaFicha,
   type HistorialRegistroFicha,
 } from '@/lib/pasajero.utils';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type ApiRegistro = {
   id: string;
@@ -124,7 +125,7 @@ export function PasajeroFichaHistorial({
   };
 
   if (loading) {
-    return <p className="panel-card__desc">Cargando historial...</p>;
+    return <LcPageLoader compact label="Cargando historial…" />;
   }
 
   if (dias.length === 0) {

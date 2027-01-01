@@ -33,15 +33,14 @@ import {
   type EstadoPresencia,
 } from '@/lib/presencia-dia.utils';
 import { DateInput, Select, TimeInput } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 const GrillaMapa = dynamic(
   () => import('@/components/panel/GrillaMapa').then((m) => m.GrillaMapa),
   {
     ssr: false,
     loading: () => (
-      <p className="panel-card__desc" style={{ margin: '0.75rem 0' }}>
-        Cargando mapa…
-      </p>
+      <LcPageLoader compact label="Cargando mapa…" />
     ),
   },
 );
@@ -1827,7 +1826,7 @@ export function GrillaTablero({
       </div>
 
       {optionsLoading && (
-        <p className="panel-card__desc">Cargando recursos de la zona…</p>
+        <LcPageLoader compact label="Cargando recursos de la zona…" />
       )}
       {!optionsLoading && !options && areaId && (
         <p className="panel-card__desc">No se pudieron cargar los recursos. Probá otra zona.</p>

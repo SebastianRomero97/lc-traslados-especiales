@@ -11,6 +11,7 @@ import {
 import { PASSWORD_MIN_LENGTH, validatePasswordPlain } from '@/lib/password';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
 import { Select } from '@/components/ui/controls';
+import { LcPageLoader } from '@/components/ui/LcPageLoader';
 
 type AdminUser = {
   id: string;
@@ -378,7 +379,7 @@ export function AdminUsersManager({ currentUserId }: { currentUserId: string }) 
       <section className="admin-users__list panel-card">
         <h2>Usuarios</h2>
         {loading ? (
-          <p className="panel-card__desc">Cargando...</p>
+          <LcPageLoader compact label="Cargando…" />
         ) : users.length === 0 ? (
           <p className="panel-card__desc">No hay usuarios cargados.</p>
         ) : (
