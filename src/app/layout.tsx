@@ -1,31 +1,39 @@
 import type { Metadata } from 'next';
-import { Fraunces, Inter, Nunito, Outfit } from 'next/font/google';
+import localFont from 'next/font/local';
 import { siteConfig } from '@/config/site.config';
 import { RouteTransitionLoader } from '@/components/ui/RouteTransitionLoader';
 import './globals.css';
 
-const nunito = Nunito({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
+/*
+ * Fuentes self-hosted (archivos en src/app/fonts, licencia SIL OFL).
+ * Antes se bajaban de Google Fonts en cada build y el build de Vercel
+ * fallaba cuando Google devolvía una URL sin extensión.
+ */
+const nunito = localFont({
+  src: './fonts/nunito-variable.woff2',
+  weight: '200 1000',
   variable: '--font-nunito',
+  display: 'swap',
 });
 
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
+const outfit = localFont({
+  src: './fonts/outfit-variable.woff2',
+  weight: '100 900',
   variable: '--font-outfit',
+  display: 'swap',
 });
 
 // Tipografías de la landing (rediseño Figma V2). Nunito y Outfit siguen para el panel.
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  axes: ['SOFT', 'WONK', 'opsz'],
+const fraunces = localFont({
+  src: './fonts/fraunces-variable.woff2',
+  weight: '100 900',
   variable: '--font-fraunces',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter-variable.woff2',
+  weight: '100 900',
   variable: '--font-inter',
   display: 'swap',
 });
