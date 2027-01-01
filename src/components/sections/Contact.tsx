@@ -76,10 +76,10 @@ export function Contact() {
   };
 
   return (
-    <section className="lp-section section--contact" id="contacto" aria-label="Contacto">
+    <section className="lp-section lp-contact" id="contacto" aria-label="Contacto">
       <div className="lp-container lp-contact-grid">
         <div className="lp-contact__info">
-          <SectionHeader tag="Contacto" title="¿Listo para empezar?" centered={false} />
+          <SectionHeader index="05" tag="Contacto" title="¿Listo para empezar?" />
           <p className="lp-contact__text">
             Trabajamos con obras sociales. Completá el formulario con tu cobertura e institución de
             destino y te respondemos a la brevedad.

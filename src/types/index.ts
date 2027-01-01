@@ -36,22 +36,6 @@ export interface Service {
   description: string;
 }
 
-export type ServiceIcon = 'person' | 'van' | 'pin' | 'route';
-
-export interface TeamMember {
-  id: string;
-  name: string;
-  role: string;
-  /** Color de fondo mientras no haya foto */
-  tone: string;
-  photo?: string;
-}
-
-export interface Faq {
-  question: string;
-  answer: string;
-}
-
 export interface Feature {
   title: string;
   description: string;

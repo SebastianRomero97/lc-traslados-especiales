@@ -11,7 +11,8 @@ const HIDE_MS = 420;
  */
 export function RouteTransitionLoader() {
   const pathname = usePathname();
-  const [visible, setVisible] = useState(true);
+  // La landing ("/") tiene su propia pantalla de carga; ahí no se superpone esta.
+  const [visible, setVisible] = useState(pathname !== '/');
   const hideTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const firstPath = useRef(pathname);
 

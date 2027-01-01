@@ -38,7 +38,3 @@ export const footerNavLinks: NavLink[] = [
   { href: '/login', label: 'Acceso del equipo' },
 ];
 
-export const legalLinks: NavLink[] = [
-  { href: '#', label: 'Términos y condiciones' },
-  { href: '#', label: 'Política de privacidad' },
-];
