@@ -1,41 +1,36 @@
-import { siteConfig } from '@/config/site.config';
-
 type Props = {
   /** Cubre toda la pantalla (navegación / carga de ruta). */
   overlay?: boolean;
   label?: string;
 };
 
-/** Loader de marca: logo en tarjeta con giro + pulso tipo rueda. */
-export function LcPageLoader({
-  overlay = false,
-  label = 'Cargando…',
-}: Props) {
-  const content = (
-    <div className="lc-loader__card" role="status" aria-live="polite" aria-busy="true">
-      <div className="lc-loader__wheel">
+/**
+ * Loader de marca, el mismo en todo el sitio: escudo + una ruta que avanza.
+ * Igual al de la landing, pero en bucle porque no se sabe cuánto tarda la carga.
+ */
+export function LcPageLoader({ overlay = false, label = 'Cargando…' }: Props) {
+  return (
+    <div
+      className={`lc-loader ${overlay ? 'lc-loader--overlay' : 'lc-loader--inline'}`}
+      role="status"
+      aria-live="polite"
+      aria-busy="true"
+    >
+      <div className="lc-loader__inner">
         {/* eslint-disable-next-line @next/next/no-img-element -- loading.tsx / overlay sin Image */}
         <img
-          src={siteConfig.logoSrc}
+          src="/logo-lc-escudo.png"
           alt=""
-          width={88}
-          height={88}
+          width={56}
+          height={71}
           className="lc-loader__logo"
           decoding="async"
         />
+        <span className="lc-loader__road" aria-hidden="true">
+          <span className="lc-loader__progress" />
+        </span>
+        <span className="lc-loader__label">{label}</span>
       </div>
-      <p className="lc-loader__label">{label}</p>
-    </div>
-  );
-
-  if (!overlay) {
-    return <div className="lc-loader lc-loader--inline">{content}</div>;
-  }
-
-  return (
-    <div className="lc-loader lc-loader--overlay">
-      <div className="lc-loader__backdrop" aria-hidden="true" />
-      {content}
     </div>
   );
 }

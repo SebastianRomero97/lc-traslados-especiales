@@ -5,7 +5,7 @@ import { readApiError } from '@/lib/api-errors';
 import { validatePublicacionContent } from '@/lib/publicacion-content';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
 import type { Role } from '@/lib/roles';
-import { DateTimeInput } from '@/components/ui/controls';
+import { DateTimeInput, FileInput } from '@/components/ui/controls';
 
 type Destinatario = Extract<Role, 'ADMINISTRACION' | 'CELADORA' | 'CHOFER'>;
 
@@ -235,11 +235,11 @@ export function AdminPublicacionesManager() {
           </div>
           <div className="form-group">
             <label htmlFor="pub-imagen">Imagen (opcional si hay título)</label>
-            <input
+            <FileInput
               ref={fileInputRef}
               id="pub-imagen"
-              type="file"
               accept="image/jpeg,image/png,image/webp,image/gif"
+              fileName={imagenFile?.name}
               onChange={(e) => onImagenChange(e.target.files?.[0] ?? null)}
             />
             <small className="form-hint">JPG, PNG, WebP o GIF · máx. 5 MB</small>

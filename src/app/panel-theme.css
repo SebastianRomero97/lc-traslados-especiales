@@ -578,6 +578,75 @@
   border-radius: var(--radius-sm);
 }
 
+/* Botones chicos propios del panel */
+.panel-page .grilla-slot__clear {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+}
+
+.panel-page .grilla-slot__clear:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.panel-page .informe-persona-btn {
+  position: relative;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  color: var(--ink);
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.panel-page .informe-persona-btn:hover {
+  border-color: var(--field);
+}
+
+.panel-page .informe-persona-btn.is-active {
+  border-color: var(--terracotta);
+  box-shadow: inset 3px 0 0 var(--terracotta);
+}
+
+.panel-page .adm-destino-pick,
+.panel-page .adm-pasajero-destino {
+  border-width: 1px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.panel-page .adm-destino-pick:focus-visible,
+.panel-page .grillas-mes__cell:focus-visible,
+.panel-page .grillas-semana__name:focus-visible {
+  outline: 2px solid var(--terracotta);
+  outline-offset: 2px;
+}
+
+.panel-page .grillas-mes__cell,
+.panel-page .grillas-semana__name {
+  font-family: var(--font-body);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.panel-page .grillas-mes__cell:hover,
+.panel-page .grillas-semana__name:hover {
+  background: var(--paper);
+}
+
 /* ---------- Pestañas ---------- */
 .panel-page .admin-tabs-shell {
   background: transparent;
