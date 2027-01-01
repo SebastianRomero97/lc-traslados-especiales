@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Nunito, Outfit } from 'next/font/google';
+import { Fraunces, Inter, Nunito, Outfit } from 'next/font/google';
 import { siteConfig } from '@/config/site.config';
 import { RouteTransitionLoader } from '@/components/ui/RouteTransitionLoader';
 import './globals.css';
@@ -16,6 +16,20 @@ const outfit = Outfit({
   variable: '--font-outfit',
 });
 
+// Tipografías de la landing (rediseño Figma V2). Nunito y Outfit siguen para el panel.
+const fraunces = Fraunces({
+  subsets: ['latin'],
+  axes: ['SOFT', 'WONK', 'opsz'],
+  variable: '--font-fraunces',
+  display: 'swap',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+  display: 'swap',
+});
+
 export const metadata: Metadata = {
   title: `${siteConfig.name} — Traslados para Niños con Discapacidad`,
   description: siteConfig.description,
@@ -28,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es" className={`${nunito.variable} ${outfit.variable}`}>
+    <html lang="es" className={`${nunito.variable} ${outfit.variable} ${fraunces.variable} ${inter.variable}`}>
       <body>
         <RouteTransitionLoader />
         {children}

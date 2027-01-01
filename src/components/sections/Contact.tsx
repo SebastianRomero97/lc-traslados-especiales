@@ -76,32 +76,29 @@ export function Contact() {
   };
 
   return (
-    <section className="section section--contact" id="contacto">
-      <div className="container contact-grid">
-        <div className="contact__info">
-          <SectionHeader tag="Contacto" title="¿Listo para empezar?" />
-          <p className="contact__text">
+    <section className="lp-section section--contact" id="contacto" aria-label="Contacto">
+      <div className="lp-container lp-contact-grid">
+        <div className="lp-contact__info">
+          <SectionHeader tag="Contacto" title="¿Listo para empezar?" centered={false} />
+          <p className="lp-contact__text">
             Trabajamos con obras sociales. Completá el formulario con tu cobertura e institución de
             destino y te respondemos a la brevedad.
           </p>
 
-          <ul className="contact__details">
+          <ul className="lp-contact__details">
             <li>
-              <span aria-hidden="true">📞</span>
               <div>
                 <strong>Teléfono</strong>
                 <a href={contact.phoneHref}>{contact.phone}</a>
               </div>
             </li>
             <li>
-              <span aria-hidden="true">✉️</span>
               <div>
                 <strong>Email</strong>
                 <a href={`mailto:${contact.email}`}>{contact.email}</a>
               </div>
             </li>
             <li>
-              <span aria-hidden="true">📍</span>
               <div>
                 <strong>Zona de cobertura</strong>
                 <span>{contact.coverage}</span>
@@ -114,8 +111,8 @@ export function Contact() {
           </Button>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="form-group">
+        <form className="lp-contact-form" onSubmit={handleSubmit}>
+          <div className="lp-form-group">
             <label htmlFor="nombre">Nombre completo</label>
             <input
               type="text"
@@ -128,8 +125,8 @@ export function Contact() {
             />
           </div>
 
-          <div className="form-row">
-            <div className="form-group">
+          <div className="lp-form-row">
+            <div className="lp-form-group">
               <label htmlFor="telefono">Teléfono</label>
               <input
                 type="tel"
@@ -141,7 +138,7 @@ export function Contact() {
                 required
               />
             </div>
-            <div className="form-group">
+            <div className="lp-form-group">
               <label htmlFor="email">Email</label>
               <input
                 type="email"
@@ -154,7 +151,7 @@ export function Contact() {
             </div>
           </div>
 
-          <div className="form-group">
+          <div className="lp-form-group">
             <label htmlFor="obraSocial">Obra social</label>
             <input
               type="text"
@@ -167,7 +164,7 @@ export function Contact() {
             />
           </div>
 
-          <div className="form-group">
+          <div className="lp-form-group">
             <label htmlFor="institucion">Institución de destino</label>
             <select
               id="institucion"
@@ -186,7 +183,7 @@ export function Contact() {
           </div>
 
           {form.institucion === 'otra' && (
-            <div className="form-group">
+            <div className="lp-form-group">
               <label htmlFor="institucionOtra">Nombre de la institución</label>
               <input
                 type="text"
@@ -200,7 +197,7 @@ export function Contact() {
             </div>
           )}
 
-          <div className="form-group">
+          <div className="lp-form-group">
             <label htmlFor="mensaje">Información adicional</label>
             <textarea
               id="mensaje"
@@ -210,11 +207,11 @@ export function Contact() {
               onChange={handleChange}
               placeholder="Horarios, dirección, necesidades del niño/a u otro dato que consideres importante..."
             />
-            <p className="form-hint">Agregá cualquier información que nos ayude a coordinar el traslado.</p>
+            <p className="lp-form-hint">Agregá cualquier información que nos ayude a coordinar el traslado.</p>
           </div>
 
           {feedback && (
-            <p className={`form-feedback form-feedback--${feedback.type}`} role="status">
+            <p className={`lp-form-feedback lp-form-feedback--${feedback.type}`} role="status">
               {feedback.message}
             </p>
           )}

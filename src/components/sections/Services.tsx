@@ -1,28 +1,25 @@
-'use client';
-
 import { SectionHeader } from '@/components/ui/SectionHeader';
-import { useServices } from '@/hooks/useLandingData';
+import { ServiceIcon } from '@/components/ui/ServiceIcon';
+import { services } from '@/data/landing.data';
 
 export function Services() {
-  const { data: services, loading } = useServices();
-
   return (
-    <section className="section" id="servicios">
-      <div className="container">
+    <section className="lp-section lp-section--alt" id="servicios" aria-labelledby="servicios-title">
+      <div className="lp-container">
         <SectionHeader
+          id="servicios-title"
           tag="Servicios"
           title="Traslados pensados para cada niño"
           description="Llevamos a cada niño con el cuidado, la paciencia y la seguridad que él y su familia necesitan."
         />
-
-        <div className="cards-grid" aria-busy={loading}>
+        <div className="lp-services-grid">
           {services.map((service) => (
-            <article className="card" key={service.id}>
-              <div className="card__icon" aria-hidden="true">
-                {service.icon}
-              </div>
-              <h3 className="card__title">{service.title}</h3>
-              <p className="card__text">{service.description}</p>
+            <article className="lp-service-card" key={service.id}>
+              <span className="lp-service-card__icon">
+                <ServiceIcon name={service.icon} />
+              </span>
+              <h3 className="lp-service-card__title">{service.title}</h3>
+              <p className="lp-service-card__text">{service.description}</p>
             </article>
           ))}
         </div>

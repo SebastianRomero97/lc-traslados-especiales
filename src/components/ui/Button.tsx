@@ -24,7 +24,7 @@ type ButtonAsLink = BaseProps &
 type ButtonProps = ButtonAsButton | ButtonAsLink;
 
 function buildClassName(variant: ButtonVariant, fullWidth: boolean, className?: string) {
-  return ['btn', `btn--${variant}`, fullWidth ? 'btn--full' : '', className ?? '']
+  return ['lp-btn', `lp-btn--${variant}`, fullWidth ? 'lp-btn--full' : '', className ?? '']
     .filter(Boolean)
     .join(' ');
 }

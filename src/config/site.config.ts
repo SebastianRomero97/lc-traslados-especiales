@@ -26,14 +26,16 @@ export const navLinks: NavLink[] = [
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#como-funciona', label: 'Cómo funciona' },
   { href: '#testimonios', label: 'Testimonios' },
-  { href: '/login', label: 'Iniciar sesión', isCta: true },
+  { href: '/login', label: 'Acceso', isAccess: true },
+  { href: '#contacto', label: 'Hablemos', isCta: true },
 ];
 
 export const footerNavLinks: NavLink[] = [
   { href: '#servicios', label: 'Servicios' },
   { href: '#nosotros', label: 'Nosotros' },
   { href: '#como-funciona', label: 'Cómo funciona' },
-  { href: '/login', label: 'Iniciar sesión' },
+  { href: '#contacto', label: 'Contacto' },
+  { href: '/login', label: 'Acceso del equipo' },
 ];
 
 export const legalLinks: NavLink[] = [
