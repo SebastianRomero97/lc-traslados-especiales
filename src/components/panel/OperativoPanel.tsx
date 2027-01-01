@@ -22,6 +22,7 @@ import {
   type EstadoAsistencia,
   type NivelCombustible,
 } from '@/lib/operativo.utils';
+import { Select } from '@/components/ui/controls';
 
 type Asistencia = {
   id: string;
@@ -1152,7 +1153,7 @@ export function OperativoPanel({
                           {!isPrestador && (
                           <div className="form-group">
                             <label htmlFor="inf-combustible">Nivel de combustible</label>
-                            <select
+                            <Select
                               id="inf-combustible"
                               className="admin-inline-select"
                               value={choferForm.combustible}
@@ -1169,7 +1170,7 @@ export function OperativoPanel({
                                   {n.label}
                                 </option>
                               ))}
-                            </select>
+                            </Select>
                             <p className="panel-card__desc" style={{ marginTop: '0.35rem' }}>
                               Misma escala para todos los vehículos (vacío → lleno), para poder
                               comparar consumo a futuro.

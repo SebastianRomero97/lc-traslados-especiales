@@ -10,6 +10,7 @@ import {
   labelEstadoVtv,
   type EstadoVtv,
 } from '@/lib/transporte.utils';
+import { DateInput } from '@/components/ui/controls';
 
 type Novedad = {
   id: string;
@@ -406,8 +407,7 @@ export function AdminTransportesManager() {
                         </div>
                         <div className="form-group">
                           <label>Fecha service (opcional)</label>
-                          <input
-                            type="date"
+                          <DateInput
                             value={ficha.serviceFecha}
                             onChange={(e) =>
                               setFicha((p) => (p ? { ...p, serviceFecha: e.target.value } : p))
@@ -416,8 +416,7 @@ export function AdminTransportesManager() {
                         </div>
                         <div className="form-group">
                           <label>VTV — vencimiento</label>
-                          <input
-                            type="date"
+                          <DateInput
                             value={ficha.vtvVenceAt}
                             onChange={(e) =>
                               setFicha((p) => (p ? { ...p, vtvVenceAt: e.target.value } : p))

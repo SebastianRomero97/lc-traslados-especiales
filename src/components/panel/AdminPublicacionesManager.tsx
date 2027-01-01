@@ -5,6 +5,7 @@ import { readApiError } from '@/lib/api-errors';
 import { validatePublicacionContent } from '@/lib/publicacion-content';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
 import type { Role } from '@/lib/roles';
+import { DateTimeInput } from '@/components/ui/controls';
 
 type Destinatario = Extract<Role, 'ADMINISTRACION' | 'CELADORA' | 'CHOFER'>;
 
@@ -270,9 +271,8 @@ export function AdminPublicacionesManager() {
           <div className="publicacion-form__grid">
             <div className="form-group">
               <label htmlFor="pub-start">Desde</label>
-              <input
+              <DateTimeInput
                 id="pub-start"
-                type="datetime-local"
                 value={form.startsAt}
                 onChange={(e) => setForm((p) => ({ ...p, startsAt: e.target.value }))}
                 required
@@ -280,9 +280,8 @@ export function AdminPublicacionesManager() {
             </div>
             <div className="form-group">
               <label htmlFor="pub-end">Hasta</label>
-              <input
+              <DateTimeInput
                 id="pub-end"
-                type="datetime-local"
                 value={form.endsAt}
                 onChange={(e) => setForm((p) => ({ ...p, endsAt: e.target.value }))}
                 required

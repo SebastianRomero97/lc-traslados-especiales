@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { formatFechaGrilla, labelTipoItinerario, todayFechaInput } from '@/lib/grilla.utils';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
+import { DateInput } from '@/components/ui/controls';
 
 type PersonaListItem = { id: string; username: string; informes: number };
 
@@ -216,18 +217,16 @@ export function InformeMetricasPanel() {
         <div className="informe-filtros">
           <div className="form-group">
             <label htmlFor="m-desde">Desde</label>
-            <input
+            <DateInput
               id="m-desde"
-              type="date"
               value={desde}
               onChange={(e) => setDesde(e.target.value)}
             />
           </div>
           <div className="form-group">
             <label htmlFor="m-hasta">Hasta</label>
-            <input
+            <DateInput
               id="m-hasta"
-              type="date"
               value={hasta}
               onChange={(e) => setHasta(e.target.value)}
             />

@@ -10,6 +10,7 @@ import {
 } from '@/lib/roles';
 import { PASSWORD_MIN_LENGTH, validatePasswordPlain } from '@/lib/password';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
+import { Select } from '@/components/ui/controls';
 
 type AdminUser = {
   id: string;
@@ -519,7 +520,7 @@ export function AdminUsersManager({ currentUserId }: { currentUserId: string }) 
                       </td>
                       <td>
                         {isEditing ? (
-                          <select
+                          <Select
                             value={editForm.active ? 'activo' : 'no'}
                             onChange={(e) =>
                               setEditForm((prev) => ({
@@ -532,7 +533,7 @@ export function AdminUsersManager({ currentUserId }: { currentUserId: string }) 
                           >
                             <option value="activo">Activo</option>
                             <option value="no">No disponible</option>
-                          </select>
+                          </Select>
                         ) : user.active ? (
                           'Activo'
                         ) : (

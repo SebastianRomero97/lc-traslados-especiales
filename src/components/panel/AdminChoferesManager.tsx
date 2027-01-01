@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { readApiError } from '@/lib/api-errors';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
+import { Select } from '@/components/ui/controls';
 
 type TransporteOption = { id: string; nombre: string; tipo: string };
 
@@ -90,7 +91,7 @@ export function AdminChoferesManager() {
                     <td>{chofer.username}</td>
                     <td>{chofer.active ? 'Activo' : 'No disponible'}</td>
                     <td>
-                      <select
+                      <Select
                         className="admin-inline-select"
                         value={chofer.transporteId ?? ''}
                         onChange={(e) => void assignTransporte(chofer.id, e.target.value)}
@@ -101,7 +102,7 @@ export function AdminChoferesManager() {
                             {tr.nombre} ({tr.tipo})
                           </option>
                         ))}
-                      </select>
+                      </Select>
                     </td>
                   </tr>
                 ))}

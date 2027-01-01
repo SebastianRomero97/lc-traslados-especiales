@@ -39,6 +39,7 @@ import {
   GrillaTablero,
   type GrillaTableroInitial,
 } from '@/components/panel/GrillaTablero';
+import { Select } from '@/components/ui/controls';
 
 type AreaOption = { id: string; nombre: string };
 
@@ -777,7 +778,7 @@ export function AdministracionGrillasManager({
           </div>
           <div className="form-group" style={{ maxWidth: 320 }}>
             <label htmlFor="g-area-hist">Zona</label>
-            <select
+            <Select
               id="g-area-hist"
               value={filtroAreaId}
               onChange={(e) => {
@@ -791,7 +792,7 @@ export function AdministracionGrillasManager({
                   {a.nombre}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           {renderListaDetalle(grillasVisibles, 'Todavía no hay grillas finalizadas.')}
         </section>

@@ -10,6 +10,7 @@ import {
   labelEstadoAsistenciaResumen,
   type ResumenAsistencias,
 } from '@/lib/pasajero.utils';
+import { DateInput, Select } from '@/components/ui/controls';
 
 type Contacto = { id?: string; relacion: string; telefono: string };
 
@@ -343,7 +344,7 @@ export function AdminPasajerosManager() {
             </div>
             <div className="form-group">
               <label htmlFor="filtro-zona">Zona / localidad</label>
-              <select
+              <Select
                 id="filtro-zona"
                 value={filters.zona}
                 onChange={(e) => setFilters((p) => ({ ...p, zona: e.target.value }))}
@@ -354,7 +355,7 @@ export function AdminPasajerosManager() {
                     {zona}
                   </option>
                 ))}
-              </select>
+              </Select>
             </div>
             {hasFilters && (
               <button type="button" className="btn btn--outline btn--sm" onClick={clearFilters}>
@@ -464,8 +465,7 @@ export function AdminPasajerosManager() {
                           </div>
                           <div className="form-group">
                             <label>Fecha de cumpleaños</label>
-                            <input
-                              type="date"
+                            <DateInput
                               value={ficha.fechaCumpleanos}
                               onChange={(e) => {
                                 const value = e.target.value;

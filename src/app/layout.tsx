@@ -4,6 +4,7 @@ import { siteConfig } from '@/config/site.config';
 import { RouteTransitionLoader } from '@/components/ui/RouteTransitionLoader';
 import './globals.css';
 import './panel-theme.css';
+import './ui-controls.css';
 
 /*
  * Fuentes self-hosted (archivos en src/app/fonts, licencia SIL OFL).

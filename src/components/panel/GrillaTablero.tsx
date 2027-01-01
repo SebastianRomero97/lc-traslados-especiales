@@ -32,6 +32,7 @@ import {
   mensajeAvisoPresenciaSalida,
   type EstadoPresencia,
 } from '@/lib/presencia-dia.utils';
+import { DateInput, Select, TimeInput } from '@/components/ui/controls';
 
 const GrillaMapa = dynamic(
   () => import('@/components/panel/GrillaMapa').then((m) => m.GrillaMapa),
@@ -1692,7 +1693,7 @@ export function GrillaTablero({
       <div className="grilla-tablero__meta">
         <div className="form-group">
           <label htmlFor="tb-zona">Zona</label>
-          <select
+          <Select
             id="tb-zona"
             value={zonaMode === 'hibrida' ? HIBRIDA_VALUE : areaId}
             onChange={(e) => {
@@ -1715,12 +1716,12 @@ export function GrillaTablero({
               </option>
             ))}
             {areas.length > 1 && <option value={HIBRIDA_VALUE}>Híbrida</option>}
-          </select>
+          </Select>
         </div>
         {zonaMode === 'hibrida' && (
           <div className="form-group">
             <label htmlFor="tb-zona-principal">Zona principal</label>
-            <select
+            <Select
               id="tb-zona-principal"
               value={areaId}
               onChange={(e) => {
@@ -1734,7 +1735,7 @@ export function GrillaTablero({
                   {a.nombre}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
         )}
         <div className="form-group">
@@ -1749,7 +1750,7 @@ export function GrillaTablero({
         </div>
         <div className="form-group">
           <label htmlFor="tb-tipo">Itinerario</label>
-          <select
+          <Select
             id="tb-tipo"
             value={
               modalidad === 'NORMAL'
@@ -1768,7 +1769,7 @@ export function GrillaTablero({
             <option value="SALIDA">Salidas</option>
             <option value="ADAPTACION">Adaptación</option>
             <option value="ESPECIAL">Especial</option>
-          </select>
+          </Select>
         </div>
 
         {(modalidad === 'ADAPTACION' || modalidad === 'ESPECIAL') && (
@@ -1776,7 +1777,7 @@ export function GrillaTablero({
             <label htmlFor="tb-sentido">
               {modalidad === 'ADAPTACION' ? 'Sentido (Adaptación)' : 'Sentido (Especial)'}
             </label>
-            <select
+            <Select
               id="tb-sentido"
               value={sentido}
               onChange={(e) =>
@@ -1788,15 +1789,14 @@ export function GrillaTablero({
               )}
               <option value="INGRESO">Ingreso</option>
               <option value="SALIDA">Salida</option>
-            </select>
+            </Select>
           </div>
         )}
 
         <div className="form-group">
           <label htmlFor="tb-fecha">Fecha</label>
-          <input
+          <DateInput
             id="tb-fecha"
-            type="date"
             value={fecha}
             onChange={(e) => setFecha(e.target.value)}
             required
@@ -2006,7 +2006,7 @@ export function GrillaTablero({
                 </div>
                 <div className="form-group">
                   <label htmlFor="tb-punto-mode">Punto de encuentro</label>
-                  <select
+                  <Select
                     id="tb-punto-mode"
                     value={puntoMode}
                     onChange={(e) => {
@@ -2021,12 +2021,12 @@ export function GrillaTablero({
                       {puntosEncuentro.length === 0 ? ' (sin guardados)' : ''}
                     </option>
                     <option value="nuevo">Crear punto nuevo</option>
-                  </select>
+                  </Select>
                 </div>
                 {puntoMode === 'existente' && (
                   <div className="form-group">
                     <label htmlFor="tb-punto">Punto guardado</label>
-                    <select
+                    <Select
                       id="tb-punto"
                       value={puntoEncuentroId}
                       onChange={(e) => setPuntoEncuentroId(e.target.value)}
@@ -2037,7 +2037,7 @@ export function GrillaTablero({
                           {p.nombre ? `${p.nombre} — ${p.direccion}` : p.direccion}
                         </option>
                       ))}
-                    </select>
+                    </Select>
                   </div>
                 )}
                 {puntoMode === 'nuevo' && (
@@ -2063,7 +2063,7 @@ export function GrillaTablero({
                     </div>
                     <div className="form-group">
                       <label htmlFor="tb-punto-freq">¿Guardar como frecuente?</label>
-                      <select
+                      <Select
                         id="tb-punto-freq"
                         value={puntoNuevo.frecuente ? 'si' : 'no'}
                         onChange={(e) =>
@@ -2072,7 +2072,7 @@ export function GrillaTablero({
                       >
                         <option value="no">No, solo esta grilla</option>
                         <option value="si">Sí, reutilizar después</option>
-                      </select>
+                      </Select>
                     </div>
                   </>
                 )}
@@ -2182,8 +2182,7 @@ export function GrillaTablero({
                         ? ''
                         : ' (opc.)'}
                     </label>
-                    <input
-                      type="time"
+                    <TimeInput
                       value={fila.hora}
                       onChange={(e) =>
                         setFilas((prev) =>
@@ -2218,7 +2217,7 @@ export function GrillaTablero({
 
                   <div className="form-group grilla-fila__accion">
                     <label>Acción</label>
-                    <select
+                    <Select
                       value={
                         (() => {
                           const destino = opts.destinos.find((d) => d.id === fila.destinoId);
@@ -2305,7 +2304,7 @@ export function GrillaTablero({
                           </>
                         );
                       })()}
-                    </select>
+                    </Select>
                   </div>
 
                   {fila.accion === 'TRASBORDO' && (
@@ -2314,7 +2313,7 @@ export function GrillaTablero({
                       <div className="grilla-trasbordo-fields">
                         <div className="form-group">
                           <label>Quién</label>
-                          <select
+                          <Select
                             value={fila.trasbordoSujeto || 'PASAJERO'}
                             onChange={(e) => {
                               const sujeto = e.target.value as TrasbordoSujeto;
@@ -2342,12 +2341,12 @@ export function GrillaTablero({
                           >
                             <option value="PASAJERO">Pasajero</option>
                             <option value="CELADORA">Celadora</option>
-                          </select>
+                          </Select>
                         </div>
 
                         <div className="form-group">
                           <label>Movimiento</label>
-                          <select
+                          <Select
                             value={fila.trasbordoMovimiento || ''}
                             onChange={(e) => {
                               const movimiento = e.target.value as TrasbordoMovimiento | '';
@@ -2364,7 +2363,7 @@ export function GrillaTablero({
                             <option value="">Elegí…</option>
                             <option value="SUBE">Sube</option>
                             <option value="BAJA">Baja</option>
-                          </select>
+                          </Select>
                         </div>
 
                         {fila.trasbordoSujeto === 'CELADORA' ? (
@@ -2387,7 +2386,7 @@ export function GrillaTablero({
                         ) : (
                           <div className="form-group">
                             <label>Pasajero</label>
-                            <select
+                            <Select
                               value={fila.pasajeroId}
                               onChange={(e) => {
                                 const pid = e.target.value;
@@ -2418,7 +2417,7 @@ export function GrillaTablero({
                                     {p.nombre}
                                   </option>
                                 ))}
-                            </select>
+                            </Select>
                           </div>
                         )}
 
@@ -2428,7 +2427,7 @@ export function GrillaTablero({
                               ? 'Desde vehículo'
                               : 'Hacia vehículo'}
                           </label>
-                          <select
+                          <Select
                             value={fila.trasbordoTransporteId}
                             onChange={(e) => {
                               const tid = e.target.value;
@@ -2454,12 +2453,12 @@ export function GrillaTablero({
                                 {t.zonaNombre ? ` (${t.zonaNombre})` : ''}
                               </option>
                             ))}
-                          </select>
+                          </Select>
                         </div>
 
                         <div className="form-group">
                           <label>Punto</label>
-                          <select
+                          <Select
                             value={fila.trasbordoPuntoMode}
                             onChange={(e) => {
                               const mode = e.target.value as 'destino' | 'direccion';
@@ -2480,13 +2479,13 @@ export function GrillaTablero({
                           >
                             <option value="destino">Destino</option>
                             <option value="direccion">Dirección libre</option>
-                          </select>
+                          </Select>
                         </div>
 
                         {fila.trasbordoPuntoMode === 'destino' ? (
                           <div className="form-group">
                             <label>Destino</label>
-                            <select
+                            <Select
                               value={fila.destinoId}
                               onChange={(e) => {
                                 const did = e.target.value;
@@ -2515,7 +2514,7 @@ export function GrillaTablero({
                                   {d.nombre}
                                 </option>
                               ))}
-                            </select>
+                            </Select>
                           </div>
                         ) : (
                           <div className="form-group">

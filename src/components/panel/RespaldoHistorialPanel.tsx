@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { formatFechaGrilla, labelTipoItinerario, todayFechaInput } from '@/lib/grilla.utils';
 import { usePanelPopup } from '@/components/panel/PanelPopup';
+import { DateInput, Select } from '@/components/ui/controls';
 
 type Opcion = { id: string; nombre: string; tipo?: string };
 
@@ -125,36 +126,34 @@ export function RespaldoHistorialPanel() {
         <div className="informe-filtros respaldo-filtros">
           <div className="form-group">
             <label htmlFor="r-desde">Desde</label>
-            <input
+            <DateInput
               id="r-desde"
-              type="date"
               value={desde}
               onChange={(e) => setDesde(e.target.value)}
             />
           </div>
           <div className="form-group">
             <label htmlFor="r-hasta">Hasta</label>
-            <input
+            <DateInput
               id="r-hasta"
-              type="date"
               value={hasta}
               onChange={(e) => setHasta(e.target.value)}
             />
           </div>
           <div className="form-group">
             <label htmlFor="r-area">Zona</label>
-            <select id="r-area" value={areaId} onChange={(e) => setAreaId(e.target.value)}>
+            <Select id="r-area" value={areaId} onChange={(e) => setAreaId(e.target.value)}>
               <option value="">Todas</option>
               {areas.map((a) => (
                 <option key={a.id} value={a.id}>
                   {a.nombre}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <div className="form-group">
             <label htmlFor="r-tr">Transporte</label>
-            <select
+            <Select
               id="r-tr"
               value={transporteId}
               onChange={(e) => setTransporteId(e.target.value)}
@@ -166,11 +165,11 @@ export function RespaldoHistorialPanel() {
                   {t.tipo ? ` (${t.tipo})` : ''}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <div className="form-group">
             <label htmlFor="r-pas">Pasajero</label>
-            <select
+            <Select
               id="r-pas"
               value={pasajeroId}
               onChange={(e) => setPasajeroId(e.target.value)}
@@ -181,7 +180,7 @@ export function RespaldoHistorialPanel() {
                   {p.nombre}
                 </option>
               ))}
-            </select>
+            </Select>
           </div>
           <div className="form-group informe-filtros__action">
             <label>&nbsp;</label>
