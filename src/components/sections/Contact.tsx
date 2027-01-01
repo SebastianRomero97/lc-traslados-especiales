@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from 'react';
 import { Button } from '@/components/ui/Button';
 import { SectionHeader } from '@/components/ui/SectionHeader';
+import { SelectField } from '@/components/ui/SelectField';
 import { siteConfig } from '@/config/site.config';
 import { institutionOptions } from '@/data/landing.data';
 import { submitContactForm } from '@/services/contact.service';
@@ -23,6 +24,7 @@ const initialForm: ContactFormData = {
 export function Contact() {
   const [form, setForm] = useState<ContactFormData>(initialForm);
   const [submitting, setSubmitting] = useState(false);
+  const [institutionMissing, setInstitutionMissing] = useState(false);
   const [feedback, setFeedback] = useState<{ type: 'success' | 'error'; message: string } | null>(
     null,
   );
@@ -31,9 +33,18 @@ export function Contact() {
   const whatsappUrl = getWhatsAppUrl(contact.whatsapp, contact.whatsappMessage);
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
+    setForm((prev) => ({
+      ...prev,
+      [name]: value,
+      ...(name === 'institucion' && value !== 'otra' ? { institucionOtra: '' } : {}),
+    }));
+  };
+
+  const handleSelect = (name: string, value: string) => {
+    setInstitutionMissing(false);
     setForm((prev) => ({
       ...prev,
       [name]: value,
@@ -46,6 +57,8 @@ export function Contact() {
     setFeedback(null);
 
     if (!form.institucion) {
+      setInstitutionMissing(true);
+      document.getElementById('institucion')?.focus();
       setFeedback({ type: 'error', message: 'Seleccioná una institución de destino.' });
       return;
     }
@@ -164,26 +177,19 @@ export function Contact() {
             />
           </div>
 
-          <div className="lp-form-group">
-            <label htmlFor="institucion">Institución de destino</label>
-            <select
-              id="institucion"
-              name="institucion"
-              value={form.institucion}
-              onChange={handleChange}
-              required
-            >
-              <option value="">Seleccioná una institución</option>
-              {institutionOptions.map((option) => (
-                <option key={option.value} value={option.value}>
-                  {option.label}
-                </option>
-              ))}
-            </select>
-          </div>
+          <SelectField
+            id="institucion"
+            name="institucion"
+            label="Institución de destino"
+            placeholder="Seleccioná una institución"
+            value={form.institucion}
+            options={institutionOptions}
+            onChange={handleSelect}
+            invalid={institutionMissing}
+          />
 
           {form.institucion === 'otra' && (
-            <div className="lp-form-group">
+            <div className="lp-form-group lp-form-group--reveal">
               <label htmlFor="institucionOtra">Nombre de la institución</label>
               <input
                 type="text"
