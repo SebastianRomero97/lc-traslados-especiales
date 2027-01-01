@@ -33,12 +33,12 @@ export const ESTADO_GRILLA_LABEL: Record<EstadoGrilla, string> = {
 
 /** Colores de chip / borde. */
 export const ESTADO_GRILLA_COLOR: Record<EstadoGrilla, string> = {
-  BORRADOR: '#6b7280',
-  EN_REVISION: '#2563eb',
-  OBSERVADA: '#ea580c',
-  APROBADA: '#16a34a',
-  EN_CURSO: '#002d72',
-  FINALIZADA: '#4d7c5a',
+  BORRADOR: '#6b6355',
+  EN_REVISION: '#233671',
+  OBSERVADA: '#a8701c',
+  APROBADA: '#3b6b48',
+  EN_CURSO: '#c2552b',
+  FINALIZADA: '#1a1714',
 };
 
 export function isEstadoGrilla(value: string): value is EstadoGrilla {

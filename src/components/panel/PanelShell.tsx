@@ -8,8 +8,7 @@ import {
   type Role,
   type SessionUser,
 } from '@/lib/roles';
-import { LogoutButton } from '@/components/panel/LogoutButton';
-import { PanelSwitcher } from '@/components/panel/PanelSwitcher';
+import { PanelFrame } from '@/components/panel/PanelFrame';
 
 export async function requireRole(allowed: Role | Role[]): Promise<SessionUser> {
   const session = await getSession();
@@ -34,29 +33,9 @@ export function PanelShell({
   title?: string;
   children?: ReactNode;
 }) {
-  const panels = accessiblePanelsFor(user);
-  const showSwitcher = panels.length > 1;
-
   return (
-    <div className="panel-page">
-      <header className="panel-header">
-        <div className="panel-header__inner">
-          <div className="panel-header__brand">
-            {showSwitcher ? (
-              <PanelSwitcher panels={panels} />
-            ) : (
-              <p className="panel-header__panel-name">{panels[0]?.label ?? 'Panel'}</p>
-            )}
-            <p className="panel-header__user">Sesión: {user.username}</p>
-          </div>
-          <div className="panel-header__actions">
-            <LogoutButton />
-          </div>
-        </div>
-      </header>
-      <main className="panel-main">
-        {children}
-      </main>
-    </div>
+    <PanelFrame user={user} panels={accessiblePanelsFor(user)}>
+      {children}
+    </PanelFrame>
   );
 }

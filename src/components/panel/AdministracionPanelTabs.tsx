@@ -21,7 +21,7 @@ export function AdministracionPanelTabs({
   const [tab, setTab] = useState<Tab>('areas');
 
   return (
-    <div>
+    <div className="adm-panel-tabs">
       <PublicacionesBanner />
 
       <div className="admin-tabs-shell">
